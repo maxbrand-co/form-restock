@@ -1,9 +1,14 @@
 <!doctype html>
-<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>Restock Outlet | Maxbrand</title>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>Form Permintaan Barang | Maxbrand</title>
 <style>
-:root{color-scheme:light;font-family:Inter,system-ui,sans-serif;color:#172f2b;background:#f5f7f4;font-size:16px}*{box-sizing:border-box}body{margin:0}header{background:#153e36;color:white;padding:20px max(20px,calc((100% - 740px)/2));border-bottom:4px solid #cea653}header p{color:#dfefe4;margin:6px 0 0}main,footer>div{max-width:780px;margin:auto;padding:20px}main{padding-bottom:150px}h1{font-size:1.65rem;margin:0}h2{font-size:1.25rem}p{line-height:1.45}.filters,.item,.panel{background:white;border:1px solid #d5ded7;border-radius:12px;padding:15px;margin-bottom:10px}.filters{display:flex;gap:12px}.filters label{flex:1}.search-field{flex:2;min-width:0}#search-help{font-size:.94rem;color:#40574e;line-height:1.45;margin:8px 0 0}label{display:block;font-weight:600;font-size:.9rem}input,select,button{font:inherit;font-size:1rem;border-radius:8px}input,select{width:100%;padding:10px;border:1px solid #879d93;background:white;color:#182e29;margin-top:4px;min-height:44px}button{cursor:pointer;padding:11px 16px;font-weight:650;background:#145541;color:white;border:1px solid #145541;min-height:44px}button:disabled{opacity:.5;cursor:default}.secondary{background:white;color:#245943}.item{display:flex;align-items:center;justify-content:space-between;gap:14px}.item strong{font-size:1rem}.muted,small{display:block;color:#53685f;font-size:.88rem}.units{display:flex;gap:8px;flex-wrap:wrap}.units label{width:78px;overflow-wrap:anywhere}.units input{max-width:96px}.item small{margin-top:4px}footer{position:fixed;bottom:0;left:0;width:100%;border-top:1px solid #d1dbd4;background:#fff}footer>div{padding:12px 20px calc(12px + env(safe-area-inset-bottom));display:flex;justify-content:space-between;align-items:center;gap:8px}#status:empty{display:none}#status{background:#fff3d7;padding:12px;border-radius:8px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}.line{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #dae1da}.line-details{min-width:0;overflow-wrap:anywhere}.line .remove{flex:0 0 44px;height:44px;padding:0;font-size:1.5rem;line-height:1}.ref{overflow-wrap:anywhere}.saving{color:#54695f;font-size:.88rem}[hidden]{display:none!important}@media(max-width:600px){.filters{flex-direction:column}.item{align-items:flex-start;flex-direction:column}main{padding:14px 12px 145px}footer>div{padding-left:12px;padding-right:12px}.units label{width:84px}h1{font-size:1.45rem}}
+:root{color-scheme:light;font-family:Inter,system-ui,sans-serif;color:#172f2b;background:#f5f7f4;font-size:16px}*{box-sizing:border-box}body{margin:0}header{background:#153e36;color:white;padding:20px max(20px,calc((100% - 740px)/2));border-bottom:4px solid #cea653}header p{color:#dfefe4;margin:6px 0 0}main,footer>div{max-width:780px;margin:auto;padding:20px}main{padding-bottom:150px}h1,#outlet{font-size:1.65rem;line-height:1.25}h1{margin:0}#outlet{font-weight:600}h2{font-size:1.25rem}p{line-height:1.45}.filters,.item,.panel{background:white;border:1px solid #d5ded7;border-radius:12px;padding:15px;margin-bottom:10px}.filters{display:flex;gap:12px}.filters label{flex:1}.search-field{flex:2;min-width:0}#search-help{font-size:.94rem;color:#40574e;line-height:1.45;margin:8px 0 0}label{display:block;font-weight:600;font-size:.9rem}input,select,button{font:inherit;font-size:1rem;border-radius:8px}input,select{width:100%;padding:10px;border:1px solid #879d93;background:white;color:#182e29;margin-top:4px;min-height:44px}button{cursor:pointer;padding:11px 16px;font-weight:650;background:#145541;color:white;border:1px solid #145541;min-height:44px}button:disabled{opacity:.5;cursor:default}.secondary{background:white;color:#245943}.item{display:flex;align-items:center;justify-content:space-between;gap:14px}.item strong{font-size:1rem}.muted,small{display:block;color:#53685f;font-size:.88rem}.units{display:flex;gap:8px;flex-wrap:wrap}.units label{width:78px;overflow-wrap:anywhere}.units input{max-width:96px}.item small{margin-top:4px}footer{pointer-events:auto;border-top:1px solid #d1dbd4;background:#fff}footer>div{padding:12px 20px calc(12px + env(safe-area-inset-bottom));display:flex;justify-content:space-between;align-items:center;gap:8px}#status:empty{display:none}#status{background:#fff3d7;padding:12px;border-radius:8px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}.line{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #dae1da}.line-details{min-width:0;overflow-wrap:anywhere}.line .remove{flex:0 0 44px;height:44px;padding:0;font-size:1.5rem;line-height:1}.ref{overflow-wrap:anywhere}.saving{color:#54695f;font-size:.88rem}[hidden]{display:none!important}@media(max-width:600px){.filters{flex-direction:column}.item{align-items:flex-start;flex-direction:column}main{padding:14px 12px 145px}footer>div{padding-left:12px;padding-right:12px}.units label{width:84px}h1,#outlet{font-size:1.45rem}}
+.page-tools{position:fixed;inset:auto 0 0;z-index:2;pointer-events:none}
+.top-nav{max-width:780px;margin:0 auto;padding:0 20px 8px;display:flex;justify-content:flex-end}
+.top-nav button{pointer-events:auto;border-radius:24px;background:white;color:#245943;box-shadow:0 2px 8px #183b3220}
+.page-tools:has(footer[hidden]) .top-nav{padding-bottom:calc(10px + env(safe-area-inset-bottom))}
+@media(max-width:600px){.top-nav{padding-right:12px}}
 </style></head><body>
-<header><h1>Permintaan barang</h1><p id="outlet">Memuat outlet…</p></header>
+<header><h1 id="page-title" tabindex="-1">Form Permintaan Barang</h1><p id="outlet">Memuat outlet…</p></header>
 <main><p role="alert" id="status"></p>
 <section id="entry" hidden><div class="filters"><div class="search-field">
 <label for="search">Cari barang</label>
@@ -14,7 +19,10 @@
 <section class="panel" id="review" hidden><h2>Periksa permintaan</h2><div id="lines"></div><p><label>Nama staf<input id="staff" maxlength="100" autocomplete="name"></label></p><div class="actions"><button class="secondary" id="back">Ubah barang</button><button id="send">Ajukan Permintaan</button></div></section>
 <section class="panel" id="done" hidden><h2 id="success">Permintaan tercatat</h2><p id="receipt" class="ref"></p><button class="secondary" id="another">Buat permintaan baru</button></section>
 <button id="retry" hidden>Muat ulang katalog</button></main>
+<div class="page-tools">
+<div class="top-nav" id="top-nav" hidden><button id="top-button" type="button"><span aria-hidden="true">↑</span> Kembali ke atas</button></div>
 <footer id="bar" hidden><div><span id="draftInfo" class="saving">Draf di perangkat ini</span><button id="check">Lihat Permintaan</button></div></footer>
+</div>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
@@ -59,9 +67,19 @@ async function rpc(action, outlet, key, data) {
     throw err;
   } finally { clearTimeout(timer); }
 }
+function updateTopButton(){
+  $('top-nav').hidden = window.scrollY < window.innerHeight || ($('entry').hidden && $('review').hidden);
+}
+window.addEventListener('scroll', updateTopButton, {passive:true});
+window.addEventListener('resize', updateTopButton);
+$('top-button').onclick=()=>{
+  $('page-title').focus({preventScroll:true});
+  const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.scrollTo({top:0,behavior:reducedMotion?'instant':'smooth'});
+};
 function view(section){
   for(const name of ['entry','review','done']) $(name).hidden=name!==section;
-  $('bar').hidden=section!=='entry'; window.scrollTo(0,0);
+  $('bar').hidden=section!=='entry'; window.scrollTo(0,0); updateTopButton();
 }
 function count(){return new Set(draft.rows.map(r=>r.key)).size;}
 function counter(){$('check').textContent='Lihat Permintaan ('+count()+' barang)';$('check').disabled=!count();}
