@@ -7,6 +7,12 @@
 .top-nav button{pointer-events:auto;border-radius:24px;background:white;color:#245943;box-shadow:0 2px 8px #183b3220}
 .page-tools:has(footer[hidden]) .top-nav{padding-bottom:calc(10px + env(safe-area-inset-bottom))}
 @media(max-width:600px){.top-nav{padding-right:12px}}
+.section-tools{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.reset-action{background:transparent;border:0;color:#824035;text-decoration:underline;font-size:.94rem}
+#reset-dialog{border:1px solid #d5ded7;border-radius:12px;width:min(26rem,calc(100% - 2rem));padding:20px;color:#172f2b}
+#reset-dialog h2{margin-top:0}
+#reset-dialog::backdrop{background:rgba(16,38,32,.52)}
+#confirm-reset{background:#873e35;border-color:#873e35}
 </style></head><body>
 <header><h1 id="page-title" tabindex="-1">Form Permintaan Barang</h1><p id="outlet">Memuat outlet…</p></header>
 <main><p role="alert" id="status"></p>
@@ -15,10 +21,15 @@
 <input type="search" id="search" placeholder="Nama barang atau SKU" aria-describedby="search-help">
 <p id="search-help">Anda juga bisa langsung mengisi jumlah di daftar barang di bawah. Cukup isi barang yang ingin diminta.</p>
 </div><label>Kategori<select id="category"><option value="">Semua kategori</option></select></label></div>
-<p class="muted" id="matches"></p><div id="list"></div><button class="secondary" id="more" hidden>Tampilkan lebih banyak</button></section>
-<section class="panel" id="review" hidden><h2>Periksa permintaan</h2><div id="lines"></div><p><label>Nama staf<input id="staff" maxlength="100" autocomplete="name"></label></p><div class="actions"><button class="secondary" id="back">Ubah barang</button><button id="send">Ajukan Permintaan</button></div></section>
+<div class="section-tools"><p class="muted" id="matches"></p><button type="button" class="reset-action" id="reset-entry">Kosongkan form</button></div><div id="list"></div><button class="secondary" id="more" hidden>Tampilkan lebih banyak</button></section>
+<section class="panel" id="review" hidden><div class="section-tools"><h2>Periksa permintaan</h2><button type="button" class="reset-action" id="reset-review">Kosongkan form</button></div><div id="lines"></div><p><label>Nama staf<input id="staff" maxlength="100" autocomplete="name"></label></p><div class="actions"><button class="secondary" id="back">Ubah barang</button><button id="send">Ajukan Permintaan</button></div></section>
 <section class="panel" id="done" hidden><h2 id="success">Permintaan tercatat</h2><p id="receipt" class="ref"></p><button class="secondary" id="another">Buat permintaan baru</button></section>
 <button id="retry" hidden>Muat ulang katalog</button></main>
+<dialog id="reset-dialog" aria-labelledby="reset-title" aria-describedby="reset-description">
+<h2 id="reset-title">Kosongkan form ini?</h2>
+<p id="reset-description">Semua barang dan nama staf dalam draf ini akan dihapus.</p>
+<div class="actions"><button type="button" id="cancel-reset" class="secondary" autofocus>Batal</button><button type="button" id="confirm-reset">Ya, kosongkan</button></div>
+</dialog>
 <div class="page-tools">
 <div class="top-nav" id="top-nav" hidden><button id="top-button" type="button"><span aria-hidden="true">↑</span> Kembali ke atas</button></div>
 <footer id="bar" hidden><div><span id="draftInfo" class="saving">Draf di perangkat ini</span><button id="check">Lihat Permintaan</button></div></footer>
@@ -82,7 +93,12 @@ function view(section){
   $('bar').hidden=section!=='entry'; window.scrollTo(0,0); updateTopButton();
 }
 function count(){return new Set(draft.rows.map(r=>r.key)).size;}
-function counter(){$('check').textContent='Lihat Permintaan ('+count()+' barang)';$('check').disabled=!count();}
+function counter(){
+  const total=count();
+  $('check').textContent='Lihat Permintaan ('+total+' barang)';
+  $('check').disabled=!total;
+  $('reset-entry').disabled=!(total || draft.staff || $('search').value || $('category').value);
+}
 function rowsFor(p){return draft.rows.filter(r=>r.key===p.key);}
 function saveRow(p,slot,qty,unit){
   const old=draft.rows.find(r=>r.key===p.key && r.slot===slot);
@@ -124,6 +140,7 @@ function issue(row){
 function review(){
   view('review');status();$('lines').replaceChildren();$('staff').value=draft.staff;
   const pending=!!draft.pending;
+  $('reset-review').hidden=pending;
   for(const r of draft.rows){
     const node=element('div',undefined,'line');
     const details=element('div',undefined,'line-details');
@@ -188,6 +205,29 @@ function boot(hash){
 $('search').oninput=$('category').onchange=()=>{limit=40;render();};
 $('more').onclick=()=>{limit+=40;render();};$('check').onclick=review;$('back').onclick=edit;
 $('staff').oninput=()=>{draft.staff=$('staff').value;persist();};$('send').onclick=send;
-$('another').onclick=()=>{draft.receipt='';persist();$('search').value='';$('category').value='';limit=40;edit();};$('retry').onclick=start;
+function emptyForm(){
+  draft={rows:[],staff:'',pending:null,receipt:''};
+  persist();
+  $('search').value='';
+  $('category').value='';
+  $('staff').value='';
+  limit=40;
+  edit();
+}
+const resetDialog=$('reset-dialog');
+function openResetDialog(){
+  if(!busy && !draft.pending && !draft.receipt)resetDialog.showModal();
+}
+$('reset-entry').onclick=$('reset-review').onclick=openResetDialog;
+$('cancel-reset').onclick=()=>resetDialog.close();
+$('confirm-reset').onclick=()=>{
+  resetDialog.close();
+  if(busy || draft.pending || draft.receipt)return;
+  emptyForm();
+  status('Form sudah dikosongkan.');
+  $('page-title').focus({preventScroll:true});
+};
+$('another').onclick=emptyForm;
+$('retry').onclick=start;
 boot(window.location.hash);
 </script></body></html>
