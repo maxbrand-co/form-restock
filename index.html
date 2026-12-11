@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>Restock Outlet | Maxbrand</title>
+<style>
+:root{color-scheme:light;font-family:Inter,system-ui,sans-serif;color:#172f2b;background:#f5f7f4;font-size:16px}*{box-sizing:border-box}body{margin:0}header{background:#153e36;color:white;padding:20px max(20px,calc((100% - 740px)/2));border-bottom:4px solid #cea653}header p{color:#dfefe4;margin:6px 0 0}main,footer>div{max-width:780px;margin:auto;padding:20px}main{padding-bottom:150px}h1{font-size:1.65rem;margin:0}h2{font-size:1.25rem}p{line-height:1.45}.filters,.item,.panel{background:white;border:1px solid #d5ded7;border-radius:12px;padding:15px;margin-bottom:10px}.filters{display:flex;gap:12px}.filters label{flex:1}.filters label:first-child{flex:2}label{display:block;font-weight:600;font-size:.9rem}input,select,button{font:inherit;font-size:1rem;border-radius:8px}input,select{width:100%;padding:10px;border:1px solid #879d93;background:white;color:#182e29;margin-top:4px;min-height:44px}button{cursor:pointer;padding:11px 16px;font-weight:650;background:#145541;color:white;border:1px solid #145541;min-height:44px}button:disabled{opacity:.5;cursor:default}.secondary{background:white;color:#245943}.item{display:flex;align-items:center;justify-content:space-between;gap:14px}.item strong{font-size:1rem}.muted,small{display:block;color:#53685f;font-size:.88rem}.units{display:flex;gap:8px;flex-wrap:wrap}.units label{width:78px;overflow-wrap:anywhere}.units input{max-width:96px}.item small{margin-top:4px}footer{position:fixed;bottom:0;left:0;width:100%;border-top:1px solid #d1dbd4;background:#fff}footer>div{padding:12px 20px calc(12px + env(safe-area-inset-bottom));display:flex;justify-content:space-between;align-items:center;gap:8px}#status:empty{display:none}#status{background:#fff3d7;padding:12px;border-radius:8px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}.line{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #dae1da}.line-details{min-width:0;overflow-wrap:anywhere}.line .remove{flex:0 0 44px;height:44px;padding:0;font-size:1.5rem;line-height:1}.ref{overflow-wrap:anywhere}.saving{color:#54695f;font-size:.88rem}[hidden]{display:none!important}@media(max-width:600px){.filters{flex-direction:column}.item{align-items:flex-start;flex-direction:column}main{padding:14px 12px 145px}footer>div{padding-left:12px;padding-right:12px}.units label{width:84px}h1{font-size:1.45rem}}
+</style></head><body>
+<header><h1>Permintaan barang</h1><p id="outlet">Memuat outlet…</p></header>
+<main><p role="alert" id="status"></p>
+<section id="entry" hidden><div class="filters"><label>Cari barang<input type="search" id="search" placeholder="Nama barang atau SKU"></label><label>Kategori<select id="category"><option value="">Semua kategori</option></select></label></div>
+<p class="muted" id="matches"></p><div id="list"></div><button class="secondary" id="more" hidden>Tampilkan lebih banyak</button></section>
+<section class="panel" id="review" hidden><h2>Periksa permintaan</h2><div id="lines"></div><p><label>Nama staf<input id="staff" maxlength="100" autocomplete="name"></label></p><div class="actions"><button class="secondary" id="back">Ubah barang</button><button id="send">Ajukan Permintaan</button></div></section>
+<section class="panel" id="done" hidden><h2 id="success">Permintaan tercatat</h2><p id="receipt" class="ref"></p><button class="secondary" id="another">Buat permintaan baru</button></section>
+<button id="retry" hidden>Muat ulang katalog</button></main>
+<footer id="bar" hidden><div><span id="draftInfo" class="saving">Draf di perangkat ini</span><button id="check">Lihat Permintaan</button></div></footer>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+// URL deployment restock aktif milik HO.
+const RESTOCK_API_URL = 'https://script.google.com/macros/s/AKfycbxpYvTbaT6f78mOxDlFAEDHyaYm_DxfpgH6SBUnSgjg7dBRZaNRR86XslSgI5nUNnjg/exec';
+let code, token, storageKey, items=[], byKey=new Map(), limit=40, busy=false;
+let draft={rows:[],staff:'',pending:null,receipt:''};
+function status(message=''){ $('status').textContent=message; }
+function element(tag,text,cls){const el=document.createElement(tag);if(text!==undefined)el.textContent=text;if(cls)el.className=cls;return el;}
+function persist(){
+  try{localStorage.setItem(storageKey,JSON.stringify(draft));$('draftInfo').textContent='Draf tersimpan di HP ini';}
+  catch(err){$('draftInfo').textContent='Draf hanya selama halaman terbuka';}
+}
+function readDraft(){
+  try{const saved=JSON.parse(localStorage.getItem(storageKey));if(saved && Array.isArray(saved.rows))draft=saved;}catch(err){}
+}
+async function rpc(action, outlet, key, data) {
+  const endpoint = RESTOCK_API_URL.trim().replace(/\/+$/, '');
+  if (!/^https:\/\/script\.google\.com\/(?:a\/macros\/[a-zA-Z0-9.-]+|macros)(?:\/u\/\d+)?\/s\/[A-Za-z0-9_-]+\/exec$/.test(endpoint)) {
+    throw Error('HO perlu mengisi RESTOCK_API_URL di index.html dengan URL /exec untuk restock.');
+  }
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 90000);
+  try {
+    const response = await fetch(endpoint, {
+      method: 'POST',
+      credentials: 'omit',
+      referrerPolicy: 'no-referrer',
+      headers: {'Content-Type':'text/plain;charset=UTF-8'},
+      body: JSON.stringify({action, outlet, key, data}),
+      signal: controller.signal
+    });
+    if (!response.ok) throw Error('Layanan restock belum dapat diakses. Hubungi HO jika berulang.');
+    let reply;
+    try { reply = await response.json(); }
+    catch { throw Error('Respons layanan belum sesuai. HO perlu memeriksa URL restock, versi deployment, dan akses Web app.'); }
+    if (!reply.ok) throw Error(reply.error || 'Permintaan gagal diproses.');
+    return reply.result;
+  } catch (err) {
+    if (err.name === 'AbortError') throw Error('Layanan belum memberi jawaban. Coba kembali.');
+    if (err instanceof TypeError) throw Error('Layanan restock belum terhubung. Periksa koneksi atau hubungi HO.');
+    throw err;
+  } finally { clearTimeout(timer); }
+}
+function view(section){
+  for(const name of ['entry','review','done']) $(name).hidden=name!==section;
+  $('bar').hidden=section!=='entry'; window.scrollTo(0,0);
+}
+function count(){return new Set(draft.rows.map(r=>r.key)).size;}
+function counter(){$('check').textContent='Lihat Permintaan ('+count()+' barang)';$('check').disabled=!count();}
+function rowsFor(p){return draft.rows.filter(r=>r.key===p.key);}
+function saveRow(p,slot,qty,unit){
+  const old=draft.rows.find(r=>r.key===p.key && r.slot===slot);
+  if(qty || (!p.units.length && unit)){
+    const row={key:p.key,name:p.name,sku:p.sku,slot,qty,unit};
+    if(old) Object.assign(old,row);else draft.rows.push(row);
+  }else if(old) draft.rows.splice(draft.rows.indexOf(old),1);
+  persist();counter();
+}
+function itemCard(p){
+  const card=element('article',undefined,'item'), title=element('div');
+  title.append(element('strong',p.name),element('small',[p.sku,p.group].filter(Boolean).join(' · ')));
+  const controls=element('div',undefined,'units');
+  for(const unit of p.units.length?p.units:['']){
+    const saved=rowsFor(p).find(r=>r.slot===unit);
+    const label=element('label',unit||'Jumlah'),qty=element('input');
+    qty.type='text';qty.inputMode='decimal';qty.placeholder='0';qty.value=saved?.qty||'';qty.maxLength=18;
+    qty.setAttribute('aria-label','Jumlah '+p.name+' '+unit);label.append(qty);controls.append(label);
+    let custom;
+    if(!unit){const l=element('label','Satuan');custom=element('input');custom.maxLength=60;custom.value=saved?.unit||'';l.append(custom);controls.append(l);}
+    const update=()=>saveRow(p,unit,qty.value.trim(),unit || custom.value.trim());
+    qty.oninput=update;if(custom)custom.oninput=update;
+  }
+  card.append(title,controls);return card;
+}
+function render(){
+  const q=$('search').value.trim().toLowerCase(),c=$('category').value;
+  const found=items.filter(p=>(!c || c===p.group) && (p.name+' '+p.sku).toLowerCase().includes(q));
+  $('matches').textContent=found.length?found.length+' barang · Isi jumlah yang diperlukan.':'Barang tidak ditemukan.';
+  $('list').replaceChildren(...found.slice(0,limit).map(itemCard));$('more').hidden=found.length<=limit;counter();
+}
+function qtyOf(v){const s=String(v).trim().replace(',','.');return /^(?:\d+(?:\.\d+)?|\.\d+)$/.test(s)?Number(s):NaN;}
+function issue(row){
+  const p=byKey.get(row.key);
+  if(!p || (p.units.length && !p.units.includes(row.unit))) return 'Barang atau satuan berubah. Hapus lalu pilih kembali.';
+  const n=qtyOf(row.qty);if(!Number.isFinite(n)||n<=0||n>999999999)return 'Periksa jumlah.';
+  if(!row.unit)return 'Isi satuan.';return '';
+}
+function review(){
+  view('review');status();$('lines').replaceChildren();$('staff').value=draft.staff;
+  const pending=!!draft.pending;
+  for(const r of draft.rows){
+    const node=element('div',undefined,'line');
+    const details=element('div',undefined,'line-details');
+    node.append(details);
+    details.append(element('strong',r.name),element('div',r.qty+' '+r.unit));
+    const problem=pending?'':issue(r);
+    if(problem)details.append(element('small',problem));
+    if(!pending){
+      const del=element('button','×','secondary remove');
+      del.type='button';
+      del.setAttribute('aria-label','Hapus '+r.name+' '+r.qty+' '+r.unit);
+      del.onclick=()=>{
+        draft.rows.splice(draft.rows.indexOf(r),1);
+        persist();
+        if(draft.rows.length)review();else edit();
+      };
+      node.append(del);
+    }
+    $('lines').append(node);
+  }
+  $('staff').disabled=pending;$('back').disabled=pending;
+  $('send').textContent=pending?'Cek & kirim ulang':'Ajukan Permintaan';
+  $('send').disabled=!pending && (!draft.rows.length || draft.rows.some(issue));
+  if(pending)status('Konfirmasi sebelumnya belum diterima. Cek & kirim ulang memakai nomor yang sama.');
+}
+function edit(){status();view('entry');render();}
+function done(){status();view('done');$('receipt').textContent='Nomor permintaan '+draft.receipt;}
+async function send(){
+  if(busy)return;
+  if(!draft.pending){
+    const staff=$('staff').value.trim();
+    if(!staff){status('Isi nama staf sebelum mengajukan.');$('staff').focus();return;}
+    if(draft.rows.some(issue))return;
+    const id=Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,'0')).join('');
+    draft.pending={id,staff,items:draft.rows.map(r=>({key:r.key,qty:qtyOf(r.qty),unit:r.unit}))};persist();
+  }
+  busy=true;review();$('send').disabled=true;status('Mengirim permintaan…');
+  try{
+    const result=await rpc('ajukanPermintaan',code,token,draft.pending);
+    if(result.invalid){
+      draft.pending=null;persist();await start();if(items.length)review();status(result.invalid);return;
+    }
+    if(!result.ref)throw Error('Nomor konfirmasi belum tersedia.');
+    draft={rows:[],staff:'',pending:null,receipt:result.ref};persist();done();
+  }catch(err){review();status('Konfirmasi belum diterima. '+(err.message||err)+' Gunakan Cek & kirim ulang.');}
+  finally{busy=false;$('send').disabled=!draft.pending && draft.rows.some(issue);}
+}
+async function start(){
+  $('retry').hidden=true;status();
+  try{
+    const data=await rpc('ambilKatalog',code,token);
+    items=data.items;byKey=new Map(items.map(p=>[p.key,p]));
+    $('outlet').textContent=data.name;
+    $('category').replaceChildren(new Option('Semua kategori',''),...Array.from(new Set(items.map(p=>p.group))).sort().map(s=>new Option(s,s)));
+    if(draft.pending)review();else if(draft.receipt)done();else edit();
+  }catch(err){status(err.message||String(err));$('retry').hidden=false;if(draft.pending){review();status('Katalog belum termuat. Anda dapat mengecek kiriman sebelumnya.');}}
+}
+function boot(hash){
+  const match=/^#?([A-Z0-9]+)\.([\w-]+)$/.exec(hash||'');if(!match){$('outlet').textContent='Maxbrand';status('Buka tautan khusus outlet yang diberikan HO.');return;}[,code,token]=match;
+  storageKey='maxbrand-restock-v1/'+code;readDraft();start();
+}
+$('search').oninput=$('category').onchange=()=>{limit=40;render();};
+$('more').onclick=()=>{limit+=40;render();};$('check').onclick=review;$('back').onclick=edit;
+$('staff').oninput=()=>{draft.staff=$('staff').value;persist();};$('send').onclick=send;
+$('another').onclick=()=>{draft.receipt='';persist();$('search').value='';$('category').value='';limit=40;edit();};$('retry').onclick=start;
+boot(window.location.hash);
+</script></body></html>
