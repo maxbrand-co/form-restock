@@ -13,6 +13,11 @@
 #reset-dialog h2{margin-top:0}
 #reset-dialog::backdrop{background:rgba(16,38,32,.52)}
 #confirm-reset{background:#873e35;border-color:#873e35}
+#manual-dialog{width:min(30rem,calc(100% - 2rem));border:1px solid #c2d1c8;border-radius:12px;color:#172f2b;padding:20px}
+#manual-dialog::backdrop{background:#10262088}#manual-dialog h2{margin-top:0}
+#manual-fields{border:0;padding:0;margin:0}#manual-fields label{margin-bottom:10px}
+.manual-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.manual-link{margin-top:8px}#manual-message{color:#703c23}
 </style></head><body>
 <header><h1 id="page-title" tabindex="-1">Form Permintaan Barang</h1><p id="outlet">Memuat outlet…</p></header>
 <main><p role="alert" id="status"></p>
@@ -20,11 +25,20 @@
 <label for="search">Cari barang</label>
 <input type="search" id="search" placeholder="Nama barang atau SKU" aria-describedby="search-help">
 <p id="search-help">Anda juga bisa langsung mengisi jumlah di daftar barang di bawah. Cukup isi barang yang ingin diminta.</p>
+<button type="button" id="open-manual" class="secondary manual-link" hidden>+ Minta barang di luar katalog</button>
 </div><label>Kategori<select id="category"><option value="">Semua kategori</option></select></label></div>
-<div class="section-tools"><p class="muted" id="matches"></p><button type="button" class="reset-action" id="reset-entry">Kosongkan form</button></div><div id="list"></div><button class="secondary" id="more" hidden>Tampilkan lebih banyak</button></section>
+<div class="section-tools"><p class="muted" id="matches"></p><button type="button" class="reset-action" id="reset-entry">Kosongkan form</button></div><button id="empty-manual" type="button" class="secondary" hidden>+ Minta barang di luar katalog</button><div id="list"></div><button class="secondary" id="more" hidden>Tampilkan lebih banyak</button></section>
 <section class="panel" id="review" hidden><div class="section-tools"><h2>Periksa permintaan</h2><button type="button" class="reset-action" id="reset-review">Kosongkan form</button></div><div id="lines"></div><p><label>Nama staf<input id="staff" maxlength="100" autocomplete="name"></label></p><div class="actions"><button class="secondary" id="back">Ubah barang</button><button id="send">Ajukan Permintaan</button></div></section>
 <section class="panel" id="done" hidden><h2 id="success">Permintaan tercatat</h2><p id="receipt" class="ref"></p><button class="secondary" id="another">Buat permintaan baru</button></section>
 <button id="retry" hidden>Muat ulang katalog</button></main>
+<dialog id="manual-dialog" aria-labelledby="manual-title">
+<form id="manual-form"><h2 id="manual-title">Barang di luar katalog</h2>
+<fieldset id="manual-fields"><label>Nama barang<input id="manual-name" maxlength="120" required></label>
+<div class="manual-pair"><label>Jumlah<input id="manual-qty" inputmode="decimal" maxlength="22" required></label>
+<label>Satuan<input id="manual-unit" maxlength="60" placeholder="Mis. pack" required></label></div>
+<label>Catatan (opsional)<input id="manual-note" maxlength="240" placeholder="Mis. ukuran atau isi per kemasan"></label></fieldset>
+<p role="status" id="manual-message"></p><div class="actions"><button type="button" id="manual-cancel" class="secondary">Batal</button>
+<button type="submit" id="manual-save">Tambahkan</button></div></form></dialog>
 <dialog id="reset-dialog" aria-labelledby="reset-title" aria-describedby="reset-description">
 <h2 id="reset-title">Kosongkan form ini?</h2>
 <p id="reset-description">Semua barang dan nama staf dalam draf ini akan dihapus.</p>
@@ -127,11 +141,59 @@ function itemCard(p){
 function render(){
   const q=$('search').value.trim().toLowerCase(),c=$('category').value;
   const found=items.filter(p=>(!c || c===p.group) && (p.name+' '+p.sku).toLowerCase().includes(q));
+  $('open-manual').hidden=!manualEnabled || !found.length;
+  $('empty-manual').hidden=!manualEnabled || found.length>0;
   $('matches').textContent=found.length?found.length+' barang':'Barang tidak ditemukan.';
   $('list').replaceChildren(...found.slice(0,limit).map(itemCard));$('more').hidden=found.length<=limit;counter();
 }
 function qtyOf(v){const s=String(v).trim().replace(',','.');return /^(?:\d+(?:\.\d+)?|\.\d+)$/.test(s)?Number(s):NaN;}
+let manualEnabled=false, editingManual=null, manualSession=0;
+function openManual(row) {
+  if (!manualEnabled || draft.pending || busy) return;
+  manualSession++;
+  editingManual=row || null;
+  $('manual-name').value=row ? row.name : $('search').value.trim().slice(0,120);
+  $('manual-qty').value=row?.qty||'';
+  $('manual-unit').value=row?.unit||'';
+  $('manual-note').value=row?.note||'';
+  $('manual-message').textContent='';
+  $('manual-save').textContent=row?'Simpan perubahan':'Tambahkan';
+  $('manual-fields').disabled=$('manual-save').disabled=false;
+  $('manual-dialog').showModal();$('manual-name').focus();
+}
+$('open-manual').onclick=$('empty-manual').onclick=()=>openManual(null);
+$('manual-cancel').onclick=()=>$('manual-dialog').close();
+$('manual-form').onsubmit=async event=>{
+  event.preventDefault();
+  if ($('manual-save').disabled || draft.pending) return;
+  const name=$('manual-name').value.trim(), qty=$('manual-qty').value.trim(),
+    unit=$('manual-unit').value.trim(), note=$('manual-note').value.trim();
+  const row={kind:'manual',key:editingManual?.key||('manual-'+crypto.getRandomValues(new Uint32Array(4)).join('-')),name,qty,unit,note};
+  const problem=issue(row);
+  const norm=s=>s.trim().replace(/\s+/g,' ').toLowerCase();
+  const duplicate=draft.rows.some(r=>r.kind==='manual' && r.key!==row.key && [r.name,r.unit,r.note].every((v,i)=>norm(v||'')===norm([name,unit,note][i])));
+  if(problem || duplicate){$('manual-message').textContent=problem||'Barang ini sudah ada. Ubah jumlahnya di Lihat Permintaan.';return;}
+  const session=manualSession;
+  $('manual-fields').disabled=$('manual-save').disabled=true;
+  $('manual-message').textContent='Memeriksa katalog outlet…';
+  try{
+    const result=await rpc('cekBarangManual',code,token,{name});
+    if(session!==manualSession || !$('manual-dialog').open)return;
+    if(!result.valid)throw Error(result.invalid||'Nama barang belum dapat diperiksa.');
+    if(editingManual)Object.assign(editingManual,row);else draft.rows.push(row);
+    persist();$('manual-dialog').close();
+    if(!$('review').hidden)review();else{counter();status(name+' ditambahkan ke permintaan.');}
+  }catch(err){if(session===manualSession)$('manual-message').textContent=err.message||String(err);}
+  finally{if(session===manualSession)$('manual-fields').disabled=$('manual-save').disabled=false;}
+};
 function issue(row){
+  if(row.kind==='manual'){
+    if(!manualEnabled)return 'Muat ulang katalog untuk memeriksa barang manual.';
+    if(!row.name.trim()||!row.unit.trim())return 'Isi nama barang dan satuan.';
+    const n=qtyOf(row.qty);
+    if(!Number.isFinite(n)||n<=0||n>999999999||Number(n.toFixed(10))!==n)return 'Periksa jumlah. Gunakan maksimal 10 angka desimal.';
+    return '';
+  }
   const p=byKey.get(row.key);
   if(!p || (p.units.length && !p.units.includes(row.unit))) return 'Barang atau satuan berubah. Hapus lalu pilih kembali.';
   const n=qtyOf(row.qty);if(!Number.isFinite(n)||n<=0||n>999999999)return 'Periksa jumlah.';
@@ -146,6 +208,11 @@ function review(){
     const details=element('div',undefined,'line-details');
     node.append(details);
     details.append(element('strong',r.name),element('div',r.qty+' '+r.unit));
+    if(r.kind==='manual'){
+      details.append(element('small','Di luar katalog'));
+      if(r.note)details.append(element('small',r.note));
+      if(!pending){const change=element('button','Ubah','secondary');change.onclick=()=>openManual(r);details.append(change);}
+    }
     const problem=pending?'':issue(r);
     if(problem)details.append(element('small',problem));
     if(!pending){
@@ -175,13 +242,15 @@ async function send(){
     if(!staff){status('Isi nama staf sebelum mengajukan.');$('staff').focus();return;}
     if(draft.rows.some(issue))return;
     const id=Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,'0')).join('');
-    draft.pending={id,staff,items:draft.rows.map(r=>({key:r.key,qty:qtyOf(r.qty),unit:r.unit}))};persist();
+    draft.pending={id,staff,items:draft.rows.map(r=>r.kind==='manual'
+      ? {kind:'manual',name:r.name,qty:qtyOf(r.qty),unit:r.unit,note:r.note}
+      : {key:r.key,qty:qtyOf(r.qty),unit:r.unit})};persist();
   }
   busy=true;review();$('send').disabled=true;status('Mengirim permintaan…');
   try{
     const result=await rpc('ajukanPermintaan',code,token,draft.pending);
     if(result.invalid){
-      draft.pending=null;persist();await start();if(items.length)review();status(result.invalid);return;
+      draft.pending=null;persist();await start();if(!$('retry').hidden)return;review();status(result.invalid);return;
     }
     if(!result.ref)throw Error('Nomor konfirmasi belum tersedia.');
     draft={rows:[],staff:'',pending:null,receipt:result.ref};persist();done();
@@ -192,7 +261,7 @@ async function start(){
   $('retry').hidden=true;status();
   try{
     const data=await rpc('ambilKatalog',code,token);
-    items=data.items;byKey=new Map(items.map(p=>[p.key,p]));
+    manualEnabled=data.manual===true;items=data.items;byKey=new Map(items.map(p=>[p.key,p]));
     $('outlet').textContent=data.name;
     $('category').replaceChildren(new Option('Semua kategori',''),...Array.from(new Set(items.map(p=>p.group))).sort().map(s=>new Option(s,s)));
     if(draft.pending)review();else if(draft.receipt)done();else edit();
