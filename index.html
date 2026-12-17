@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>Form Permintaan Barang | Maxbrand</title>
 <style>
-:root{color-scheme:light;font-family:Inter,system-ui,sans-serif;color:#172f2b;background:#f5f7f4;font-size:16px}*{box-sizing:border-box}body{margin:0}header{background:#153e36;color:white;padding:20px max(20px,calc((100% - 740px)/2));border-bottom:4px solid #cea653}header p{color:#dfefe4;margin:6px 0 0}main,footer>div{max-width:780px;margin:auto;padding:20px}main{padding-bottom:150px}h1,#outlet{font-size:1.65rem;line-height:1.25}h1{margin:0}#outlet{font-weight:600}h2{font-size:1.25rem}p{line-height:1.45}.filters,.item,.panel{background:white;border:1px solid #d5ded7;border-radius:12px;padding:15px;margin-bottom:10px}.filters{display:flex;gap:12px}.filters label{flex:1}.search-field{flex:2;min-width:0}#search-help{font-size:.94rem;color:#40574e;line-height:1.45;margin:8px 0 0}label{display:block;font-weight:600;font-size:.9rem}input,select,button{font:inherit;font-size:1rem;border-radius:8px}input,select{width:100%;padding:10px;border:1px solid #879d93;background:white;color:#182e29;margin-top:4px;min-height:44px}button{cursor:pointer;padding:11px 16px;font-weight:650;background:#145541;color:white;border:1px solid #145541;min-height:44px}button:disabled{opacity:.5;cursor:default}.secondary{background:white;color:#245943}.item{display:flex;align-items:center;justify-content:space-between;gap:14px}.item strong{font-size:1rem}.muted,small{display:block;color:#53685f;font-size:.88rem}.units{display:flex;gap:8px;flex-wrap:wrap}.units label{width:78px;overflow-wrap:anywhere}.units input{max-width:96px}.item small{margin-top:4px}footer{pointer-events:auto;border-top:1px solid #d1dbd4;background:#fff}footer>div{padding:12px 20px calc(12px + env(safe-area-inset-bottom));display:flex;justify-content:space-between;align-items:center;gap:8px}#status:empty{display:none}#status{background:#fff3d7;padding:12px;border-radius:8px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}.line{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #dae1da}.line-details{min-width:0;overflow-wrap:anywhere}.line .remove{flex:0 0 44px;height:44px;padding:0;font-size:1.5rem;line-height:1}.ref{overflow-wrap:anywhere}.saving{color:#54695f;font-size:.88rem}[hidden]{display:none!important}@media(max-width:600px){.filters{flex-direction:column}.item{align-items:flex-start;flex-direction:column}main{padding:14px 12px 145px}footer>div{padding-left:12px;padding-right:12px}.units label{width:84px}h1,#outlet{font-size:1.45rem}}
+:root{color-scheme:light;font-family:Inter,system-ui,sans-serif;color:#172f2b;background:#f5f7f4;font-size:16px}*{box-sizing:border-box}body{margin:0}header{background:#153e36;color:white;padding:20px max(20px,calc((100% - 740px)/2));border-bottom:4px solid #cea653}header p{color:#dfefe4;margin:6px 0 0}main,footer>div{max-width:780px;margin:auto;padding:20px}main{padding-bottom:150px}h1,#outlet{font-size:1.65rem;line-height:1.25}h1{margin:0}#outlet{font-weight:600}h2{font-size:1.25rem}p{line-height:1.45}.filters,.item,.panel{background:white;border:1px solid #d5ded7;border-radius:12px;padding:15px;margin-bottom:10px}.filters{display:flex;gap:12px}.filters label{flex:1}.search-field{flex:2;min-width:0}#search-help{font-size:.94rem;color:#40574e;line-height:1.45;margin:8px 0 0}label{display:block;font-weight:600;font-size:.9rem}input,select,button{font:inherit;font-size:1rem;border-radius:8px}input,select{width:100%;padding:10px;border:1px solid #879d93;background:white;color:#182e29;margin-top:4px;min-height:44px}button{cursor:pointer;padding:11px 16px;font-weight:650;background:#145541;color:white;border:1px solid #145541;min-height:44px}button:disabled{opacity:.5;cursor:default}.secondary{background:white;color:#245943}.item{display:flex;align-items:center;justify-content:space-between;gap:14px}.item strong{font-size:1rem}.muted,small{display:block;color:#53685f;font-size:.88rem}.units{display:flex;gap:8px;flex-wrap:wrap}.units label{width:78px;overflow-wrap:anywhere}.units input{max-width:96px}.item small{margin-top:4px}footer{pointer-events:auto;border-top:1px solid #d1dbd4;background:#fff}footer>div{padding:12px 20px calc(12px + env(safe-area-inset-bottom));display:flex;justify-content:space-between;align-items:center;gap:8px}.feedback:empty{display:none}.feedback{background:#edf4ef;padding:12px;border-radius:8px}.feedback.warning-text{background:#fff1f1;border-left:4px solid #b42328}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}.line{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #dae1da}.line-details{min-width:0;overflow-wrap:anywhere}.line .remove{flex:0 0 44px;height:44px;padding:0;font-size:1.5rem;line-height:1}.ref{overflow-wrap:anywhere}.saving{color:#54695f;font-size:.88rem}[hidden]{display:none!important}@media(max-width:600px){.filters{flex-direction:column}.item{align-items:flex-start;flex-direction:column}main{padding:14px 12px 145px}footer>div{padding-left:12px;padding-right:12px}.units label{width:84px}h1,#outlet{font-size:1.45rem}}
 .page-tools{position:fixed;inset:auto 0 0;z-index:2;pointer-events:none}
 .top-nav{max-width:780px;margin:0 auto;padding:0 20px 8px;display:flex;justify-content:flex-end}
 .top-nav button{pointer-events:auto;border-radius:24px;background:white;color:#245943;box-shadow:0 2px 8px #183b3220}
@@ -17,24 +17,25 @@
 #manual-dialog::backdrop{background:#10262088}#manual-dialog h2{margin-top:0}
 #manual-fields{border:0;padding:0;margin:0}#manual-fields label{margin-bottom:10px}
 .manual-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.manual-link{margin-top:8px}#manual-message{color:#703c23}
+.manual-link{margin-top:8px}
+.qty-warning{display:block;font-size:.85rem;margin:4px 0 0}.units label:has(.qty-warning:not([hidden])){width:150px}.warning-text,.qty-warning{color:#a01823;font-weight:650}input[aria-invalid="true"],#manual-fields input:user-invalid{border-color:#a01823}
 </style></head><body>
 <header><h1 id="page-title" tabindex="-1">Form Permintaan Barang</h1><p id="outlet">Memuat outlet…</p></header>
-<main><p role="alert" id="status"></p>
+<main><p role="status" id="status" class="feedback"></p>
 <section id="entry" hidden><div class="filters"><div class="search-field">
 <label for="search">Cari barang</label>
 <input type="search" id="search" placeholder="Nama barang atau SKU" aria-describedby="search-help">
-<p id="search-help">Anda juga bisa langsung mengisi jumlah di daftar barang di bawah. Cukup isi barang yang ingin diminta.</p>
+<p id="search-help">Anda juga bisa langsung mengisi jumlah di daftar barang di bawah. Isi jumlah sesuai satuan yang tertera, misalnya 10000 untuk 10.000 gr.</p>
 <button type="button" id="open-manual" class="secondary manual-link" hidden>+ Minta barang di luar katalog</button>
 </div><label>Kategori<select id="category"><option value="">Semua kategori</option></select></label></div>
 <div class="section-tools"><p class="muted" id="matches"></p><button type="button" class="reset-action" id="reset-entry">Kosongkan form</button></div><button id="empty-manual" type="button" class="secondary" hidden>+ Minta barang di luar katalog</button><div id="list"></div><button class="secondary" id="more" hidden>Tampilkan lebih banyak</button></section>
-<section class="panel" id="review" hidden><div class="section-tools"><h2>Periksa permintaan</h2><button type="button" class="reset-action" id="reset-review">Kosongkan form</button></div><div id="lines"></div><p><label>Nama staf<input id="staff" maxlength="100" autocomplete="name"></label></p><div class="actions"><button class="secondary" id="back">Ubah barang</button><button id="send">Ajukan Permintaan</button></div></section>
+<section class="panel" id="review" hidden><div class="section-tools"><h2>Periksa permintaan</h2><button type="button" class="reset-action" id="reset-review">Kosongkan form</button></div><div id="lines"></div><p><label>Nama staf<input id="staff" maxlength="100" autocomplete="name"></label></p><p role="status" id="review-status" class="feedback"></p><div class="actions"><button class="secondary" id="back">Ubah barang</button><button id="send">Ajukan Permintaan</button></div></section>
 <section class="panel" id="done" hidden><h2 id="success">Permintaan tercatat</h2><p id="receipt" class="ref"></p><button class="secondary" id="another">Buat permintaan baru</button></section>
 <button id="retry" hidden>Muat ulang katalog</button></main>
 <dialog id="manual-dialog" aria-labelledby="manual-title">
 <form id="manual-form"><h2 id="manual-title">Barang di luar katalog</h2>
 <fieldset id="manual-fields"><label>Nama barang<input id="manual-name" maxlength="120" required></label>
-<div class="manual-pair"><label>Jumlah<input id="manual-qty" inputmode="decimal" maxlength="22" required></label>
+<div class="manual-pair"><label>Jumlah (angka)<input id="manual-qty" inputmode="decimal" maxlength="22" aria-describedby="manual-qty-help" required><small id="manual-qty-help" class="qty-warning" role="status" hidden></small></label>
 <label>Satuan<input id="manual-unit" maxlength="60" placeholder="Mis. pack" required></label></div>
 <label>Catatan (opsional)<input id="manual-note" maxlength="240" placeholder="Mis. ukuran atau isi per kemasan"></label></fieldset>
 <p role="status" id="manual-message"></p><div class="actions"><button type="button" id="manual-cancel" class="secondary">Batal</button>
@@ -55,11 +56,19 @@ const $=id=>document.getElementById(id);
 const RESTOCK_API_URL = 'https://script.google.com/macros/s/AKfycbxpYvTbaT6f78mOxDlFAEDHyaYm_DxfpgH6SBUnSgjg7dBRZaNRR86XslSgI5nUNnjg/exec';
 let code, token, storageKey, items=[], byKey=new Map(), limit=40, busy=false;
 let draft={rows:[],staff:'',pending:null,receipt:''};
-function status(message=''){ $('status').textContent=message; }
+function setMessage(node,message,warning=false){
+  node.classList.toggle('warning-text',Boolean(message) && warning);
+  node.textContent=message;
+}
+function status(message='',warning=false){
+  const inReview=!$('review').hidden;
+  setMessage($('status'),inReview?'':message,warning);
+  setMessage($('review-status'),inReview?message:'',warning);
+}
 function element(tag,text,cls){const el=document.createElement(tag);if(text!==undefined)el.textContent=text;if(cls)el.className=cls;return el;}
 function persist(){
-  try{localStorage.setItem(storageKey,JSON.stringify(draft));$('draftInfo').textContent='Draf tersimpan di HP ini';}
-  catch(err){$('draftInfo').textContent='Draf hanya selama halaman terbuka';}
+  try{localStorage.setItem(storageKey,JSON.stringify(draft));setMessage($('draftInfo'),'Draf tersimpan di HP ini');}
+  catch(err){setMessage($('draftInfo'),'Draf hanya selama halaman terbuka',true);}
 }
 function readDraft(){
   try{const saved=JSON.parse(localStorage.getItem(storageKey));if(saved && Array.isArray(saved.rows))draft=saved;}catch(err){}
@@ -114,14 +123,55 @@ function counter(){
   $('reset-entry').disabled=!(total || draft.staff || $('search').value || $('category').value);
 }
 function rowsFor(p){return draft.rows.filter(r=>r.key===p.key);}
-function saveRow(p,slot,qty,unit){
+function saveRow(p,slot,qty,unit,qtyNeedsReview=false){
   const old=draft.rows.find(r=>r.key===p.key && r.slot===slot);
   if(qty || (!p.units.length && unit)){
-    const row={key:p.key,name:p.name,sku:p.sku,slot,qty,unit};
+    const row={key:p.key,name:p.name,sku:p.sku,slot,qty,unit,qtyNeedsReview};
     if(old) Object.assign(old,row);else draft.rows.push(row);
   }else if(old) draft.rows.splice(draft.rows.indexOf(old),1);
   persist();counter();
 }
+function quantityHint(unit) {
+  return 'Isi angka saja'+(unit?' dalam '+unit:'')+'. Untuk desimal, gunakan koma atau titik. Tulis ribuan tanpa pemisah.';
+}
+function bindQuantity(input, warning, unit, onChange, needsReview=false) {
+  let previous=input.value;
+  const validTyping=value=>/^\d*(?:[.,]\d*)?$/.test(value);
+  function showWarning(show) {
+    warning.hidden=!show;
+    warning.textContent=show ? quantityHint(unit())+' Periksa kembali jumlahnya.' : '';
+    input.setAttribute('aria-invalid',String(show));
+  }
+  function reject() {
+    showWarning(true);
+    if (onChange) onChange(true);
+  }
+  function checkInsertion(event,text) {
+    if (typeof text!=='string' || !event.cancelable) return;
+    const proposed=input.value.slice(0,input.selectionStart)+text+input.value.slice(input.selectionEnd);
+    if (!validTyping(proposed) || proposed.length>input.maxLength) {
+      event.preventDefault();
+      reject();
+    }
+  }
+  input.onpaste=event=>checkInsertion(event,event.clipboardData?.getData('text/plain'));
+  input.onbeforeinput=event=>{
+    if (event.inputType?.startsWith('insert')) checkInsertion(event,event.data ?? event.dataTransfer?.getData('text/plain'));
+  };
+  input.oninput=()=>{
+    if (!validTyping(input.value)) {
+      input.value=previous;
+      reject();
+      return;
+    }
+    previous=input.value;
+    showWarning(false);
+    if (onChange) onChange(false);
+  };
+  input.onfocus=()=>{if(!validTyping(input.value))input.select();};
+  showWarning(needsReview || !validTyping(previous));
+}
+let quantityFieldId=0;
 function itemCard(p){
   const card=element('article',undefined,'item'), title=element('div');
   title.append(element('strong',p.name),element('small',[p.sku,p.group].filter(Boolean).join(' · ')));
@@ -133,8 +183,15 @@ function itemCard(p){
     qty.setAttribute('aria-label','Jumlah '+p.name+' '+unit);label.append(qty);controls.append(label);
     let custom;
     if(!unit){const l=element('label','Satuan');custom=element('input');custom.maxLength=60;custom.value=saved?.unit||'';l.append(custom);controls.append(l);}
-    const update=()=>saveRow(p,unit,qty.value.trim(),unit || custom.value.trim());
-    qty.oninput=update;if(custom)custom.oninput=update;
+    const warning=element('small',undefined,'qty-warning');
+    warning.id='qty-warning-'+(++quantityFieldId);
+    warning.setAttribute('role','status');
+    label.append(warning);
+    qty.setAttribute('aria-describedby',warning.id);
+    const currentUnit=()=>unit || custom.value.trim();
+    const update=flag=>saveRow(p,unit,qty.value.trim(),currentUnit(),flag);
+    bindQuantity(qty,warning,currentUnit,update,!!saved?.qtyNeedsReview);
+    if(custom)custom.oninput=()=>update(qty.getAttribute('aria-invalid')==='true');
   }
   card.append(title,controls);return card;
 }
@@ -156,13 +213,18 @@ function openManual(row) {
   $('manual-qty').value=row?.qty||'';
   $('manual-unit').value=row?.unit||'';
   $('manual-note').value=row?.note||'';
-  $('manual-message').textContent='';
+  bindQuantity($('manual-qty'),$('manual-qty-help'),()=>$('manual-unit').value.trim());
+  setMessage($('manual-message'),'');
   $('manual-save').textContent=row?'Simpan perubahan':'Tambahkan';
   $('manual-fields').disabled=$('manual-save').disabled=false;
   $('manual-dialog').showModal();$('manual-name').focus();
 }
 $('open-manual').onclick=$('empty-manual').onclick=()=>openManual(null);
 $('manual-cancel').onclick=()=>$('manual-dialog').close();
+$('manual-form').addEventListener('invalid',()=>{
+  setMessage($('manual-message'),'Lengkapi nama barang, jumlah, dan satuan.',true);
+},true);
+$('manual-form').addEventListener('input',()=>setMessage($('manual-message'),''));
 $('manual-form').onsubmit=async event=>{
   event.preventDefault();
   if ($('manual-save').disabled || draft.pending) return;
@@ -172,10 +234,11 @@ $('manual-form').onsubmit=async event=>{
   const problem=issue(row);
   const norm=s=>s.trim().replace(/\s+/g,' ').toLowerCase();
   const duplicate=draft.rows.some(r=>r.kind==='manual' && r.key!==row.key && [r.name,r.unit,r.note].every((v,i)=>norm(v||'')===norm([name,unit,note][i])));
-  if(problem || duplicate){$('manual-message').textContent=problem||'Barang ini sudah ada. Ubah jumlahnya di Lihat Permintaan.';return;}
+  if(problem || duplicate){setMessage($('manual-message'),problem||'Barang ini sudah ada. Ubah jumlahnya di Lihat Permintaan.',true);return;}
+  if ($('manual-qty').getAttribute('aria-invalid')==='true') { $('manual-qty').focus(); return; }
   const session=manualSession;
   $('manual-fields').disabled=$('manual-save').disabled=true;
-  $('manual-message').textContent='Memeriksa katalog outlet…';
+  setMessage($('manual-message'),'Memeriksa katalog outlet…');
   try{
     const result=await rpc('cekBarangManual',code,token,{name});
     if(session!==manualSession || !$('manual-dialog').open)return;
@@ -183,10 +246,11 @@ $('manual-form').onsubmit=async event=>{
     if(editingManual)Object.assign(editingManual,row);else draft.rows.push(row);
     persist();$('manual-dialog').close();
     if(!$('review').hidden)review();else{counter();status(name+' ditambahkan ke permintaan.');}
-  }catch(err){if(session===manualSession)$('manual-message').textContent=err.message||String(err);}
+  }catch(err){if(session===manualSession)setMessage($('manual-message'),err.message||String(err),true);}
   finally{if(session===manualSession)$('manual-fields').disabled=$('manual-save').disabled=false;}
 };
 function issue(row){
+  if(row.qtyNeedsReview || !Number.isFinite(qtyOf(row.qty)))return quantityHint(row.unit);
   if(row.kind==='manual'){
     if(!manualEnabled)return 'Muat ulang katalog untuk memeriksa barang manual.';
     if(!row.name.trim()||!row.unit.trim())return 'Isi nama barang dan satuan.';
@@ -200,7 +264,7 @@ function issue(row){
   if(!row.unit)return 'Isi satuan.';return '';
 }
 function review(){
-  view('review');status();$('lines').replaceChildren();$('staff').value=draft.staff;
+  view('review');status();$('staff').removeAttribute('aria-invalid');$('lines').replaceChildren();$('staff').value=draft.staff;
   const pending=!!draft.pending;
   $('reset-review').hidden=pending;
   for(const r of draft.rows){
@@ -214,7 +278,7 @@ function review(){
       if(!pending){const change=element('button','Ubah','secondary');change.onclick=()=>openManual(r);details.append(change);}
     }
     const problem=pending?'':issue(r);
-    if(problem)details.append(element('small',problem));
+    if(problem)details.append(element('small',problem,'warning-text'));
     if(!pending){
       const del=element('button','×','secondary remove');
       del.type='button';
@@ -231,7 +295,8 @@ function review(){
   $('staff').disabled=pending;$('back').disabled=pending;
   $('send').textContent=pending?'Cek & kirim ulang':'Ajukan Permintaan';
   $('send').disabled=!pending && (!draft.rows.length || draft.rows.some(issue));
-  if(pending)status('Konfirmasi sebelumnya belum diterima. Cek & kirim ulang memakai nomor yang sama.');
+  if(!pending && draft.rows.some(issue))status('Periksa barang yang ditandai sebelum mengajukan permintaan.',true);
+  if(pending)status('Konfirmasi sebelumnya belum diterima. Cek & kirim ulang memakai nomor yang sama.',true);
 }
 function edit(){status();view('entry');render();}
 function done(){status();view('done');$('receipt').textContent='Nomor permintaan '+draft.receipt;}
@@ -239,7 +304,7 @@ async function send(){
   if(busy)return;
   if(!draft.pending){
     const staff=$('staff').value.trim();
-    if(!staff){status('Isi nama staf sebelum mengajukan.');$('staff').focus();return;}
+    if(!staff){$('staff').setAttribute('aria-invalid','true');status('Isi nama staf sebelum mengajukan.',true);$('staff').focus();return;}
     if(draft.rows.some(issue))return;
     const id=Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,'0')).join('');
     draft.pending={id,staff,items:draft.rows.map(r=>r.kind==='manual'
@@ -250,11 +315,11 @@ async function send(){
   try{
     const result=await rpc('ajukanPermintaan',code,token,draft.pending);
     if(result.invalid){
-      draft.pending=null;persist();await start();if(!$('retry').hidden)return;review();status(result.invalid);return;
+      draft.pending=null;persist();await start();if(!$('retry').hidden)return;review();status(result.invalid,true);return;
     }
     if(!result.ref)throw Error('Nomor konfirmasi belum tersedia.');
     draft={rows:[],staff:'',pending:null,receipt:result.ref};persist();done();
-  }catch(err){review();status('Konfirmasi belum diterima. '+(err.message||err)+' Gunakan Cek & kirim ulang.');}
+  }catch(err){review();status('Konfirmasi belum diterima. '+(err.message||err)+' Gunakan Cek & kirim ulang.',true);}
   finally{busy=false;$('send').disabled=!draft.pending && draft.rows.some(issue);}
 }
 async function start(){
@@ -265,15 +330,21 @@ async function start(){
     $('outlet').textContent=data.name;
     $('category').replaceChildren(new Option('Semua kategori',''),...Array.from(new Set(items.map(p=>p.group))).sort().map(s=>new Option(s,s)));
     if(draft.pending)review();else if(draft.receipt)done();else edit();
-  }catch(err){status(err.message||String(err));$('retry').hidden=false;if(draft.pending){review();status('Katalog belum termuat. Anda dapat mengecek kiriman sebelumnya.');}}
+  }catch(err){status(err.message||String(err),true);$('retry').hidden=false;if(draft.pending){review();status('Katalog belum termuat. Anda dapat mengecek kiriman sebelumnya.',true);}}
 }
 function boot(hash){
-  const match=/^#?([A-Z0-9]+)\.([\w-]+)$/.exec(hash||'');if(!match){$('outlet').textContent='Maxbrand';status('Buka tautan khusus outlet yang diberikan HO.');return;}[,code,token]=match;
+  const match=/^#?([A-Z0-9]+)\.([\w-]+)$/.exec(hash||'');if(!match){$('outlet').textContent='Maxbrand';status('Buka tautan khusus outlet yang diberikan HO.',true);return;}[,code,token]=match;
   storageKey='maxbrand-restock-v1/'+code;readDraft();start();
 }
 $('search').oninput=$('category').onchange=()=>{limit=40;render();};
 $('more').onclick=()=>{limit+=40;render();};$('check').onclick=review;$('back').onclick=edit;
-$('staff').oninput=()=>{draft.staff=$('staff').value;persist();};$('send').onclick=send;
+$('staff').oninput=()=>{
+  draft.staff=$('staff').value;
+  if(draft.staff.trim() && $('staff').getAttribute('aria-invalid')==='true'){
+    $('staff').removeAttribute('aria-invalid');status();
+  }
+  persist();
+};$('send').onclick=send;
 function emptyForm(){
   draft={rows:[],staff:'',pending:null,receipt:''};
   persist();
